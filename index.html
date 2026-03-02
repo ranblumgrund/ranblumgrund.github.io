@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ran Blumgrund — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #f0ead8;
+    --paper: #0f1e3a;
+    --sand: #162a52;
+    --rust: #c9a84c;
+    --muted: #8fa3c0;
+    --line: #1e3360;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: #0a1628;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--ink);
+  }
+
+  /* PAGES */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 60px;
+  }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 60px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-text {
+    padding: 6rem 4rem 4rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+
+  .hero-text::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rust), transparent);
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 36ch;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.6rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--muted);
+    color: var(--ink);
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .btn-rust {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: #0f1e3a;
+    font-weight: 600;
+  }
+  .btn-rust:hover {
+    background: #e0bc6a;
+    border-color: #e0bc6a;
+    color: #0f1e3a;
+  }
+
+  .hero-right {
+    padding: 6rem 4rem 4rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .focus-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .focus-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 3rem;
+  }
+
+  .focus-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .focus-list li::before {
+    content: '—';
+    color: var(--rust);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  .current-role {
+    background: rgba(201,168,76,0.1);
+    border-left: 3px solid var(--rust);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .current-role-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .current-role p {
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1.25rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  .section-num {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  p { margin-bottom: 1.1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .meta-item {
+    padding: 1.25rem;
+    background: var(--sand);
+    border: 1px solid var(--line);
+  }
+
+  .meta-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .meta-value {
+    font-size: 0.9rem;
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-org {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .exp-dates {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .exp-role {
+    font-size: 0.85rem;
+    color: var(--rust);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.93rem;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+  }
+
+  /* PROJECTS */
+  .project-card {
+    border: 1px solid var(--line);
+    margin-bottom: 2rem;
+    background: var(--sand);
+  }
+
+  .project-card-header {
+    padding: 1.75rem 2rem;
+    border-bottom: 1px solid var(--line);
+    background: #0a1628;
+  }
+
+  .project-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .project-meta-item {
+    font-size: 0.78rem;
+  }
+
+  .project-meta-label {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    display: block;
+    margin-bottom: 0.15rem;
+    font-weight: 500;
+  }
+
+  .project-card-body {
+    padding: 1.75rem 2rem;
+  }
+
+  .sub-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .sub-label:first-child { margin-top: 0; }
+
+  /* WRITING */
+  .writing-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .writing-item:last-child { border-bottom: none; }
+
+  .writing-title {
+    font-size: 0.97rem;
+    font-weight: 500;
+  }
+
+  .writing-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .writing-date {
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 2.5rem;
+  }
+
+  .contact-item {
+    background: var(--sand);
+    padding: 2rem;
+  }
+
+  .contact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-value {
+    font-size: 0.97rem;
+  }
+
+  .contact-value a {
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .contact-value a:hover {
+    border-color: var(--rust);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 3rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    background: #0a1628;
+  }
+
+  /* PLACEHOLDER NOTE */
+  .placeholder {
+    display: inline;
+    background: rgba(201,168,76,0.15);
+    color: var(--rust);
+    font-style: italic;
+    font-size: 0.9em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page.active .animate {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .page.active .animate:nth-child(2) { animation-delay: 0.08s; }
+  .page.active .animate:nth-child(3) { animation-delay: 0.16s; }
+  .page.active .animate:nth-child(4) { animation-delay: 0.24s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 3rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-right { padding: 2rem 1.5rem 3rem; }
+
+    .section { padding: 3rem 1.5rem; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" onclick="showPage('home')">Ran Blumgrund</a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('experience')" id="nav-experience">Experience</a></li>
+    <li><a onclick="showPage('projects')" id="nav-projects">Projects</a></li>
+    <li><a onclick="showPage('writing')" id="nav-writing">Writing</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-label animate">Professional Portfolio</div>
+      <h1 class="hero-name animate">Ran<br>Blumgrund</h1>
+      <p class="hero-tagline animate">Immigrant political integration &amp; democratic participation in Finland.</p>
+      <div class="hero-links animate">
+        <a href="#" class="btn btn-rust">LinkedIn ↗</a>
+        <a href="#" class="btn">CV (PDF) ↗</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="focus-title animate">Focus Areas</div>
+      <ul class="focus-list animate">
+        <li>Immigrant political participation and representation</li>
+        <li>Stakeholder and network cooperation</li>
+        <li>Communications development</li>
+        <li>Event coordination</li>
+        <li>Supporting advocacy work through planning and coordination (non-partisan)</li>
+      </ul>
+      <div class="current-role animate">
+        <div class="current-role-label">Current Role</div>
+        <p>Järjestö- ja viestintäsuunnittelija, Familia ry (Helsinki) — since Oct 2024</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header animate">
+      <span class="section-num">—</span>
+      <h2 class="section-title">Work</h2>
+    </div>
+    <p class="animate" style="color:var(--muted)">I work on communications, organisational development, stakeholder cooperation, and public-facing formats that support democratic inclusion and immigrant participation.</p>
+    <div style="margin-top:2rem" class="animate">
+      <a onclick="showPage('projects')" class="btn">View Projects</a>
+    </div>
+  </div>
+
+  <footer>This website is a professional portfolio. It does not offer consulting services and does not represent Familia ry.</footer>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="section">
+    <div class="section-header animate">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <p class="animate">I'm a communications and organisational development professional focused on strengthening democratic inclusion and immigrant political participation in Finland.</p>
+    <p class="animate">My work includes coordinating events and stakeholder sessions, developing communications and member-facing processes, and supporting advocacy-related work through planning, coordination, and documentation.</p>
+
+    <div class="meta-grid animate">
+      <div class="meta-item">
+        <div class="meta-label">Location</div>
+        <div class="meta-value">Helsinki Capital Region</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Languages</div>
+        <div class="meta-value"><span class="placeholder">[Add your languages]</span></div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Topics</div>
+        <div class="meta-value">Immigrant political participation, integration, civic engagement, representation</div>
+      </div>
+    </div>
+  </div>
+  <footer>This website is a professional portfolio. It does not offer consulting services and does not represent Familia ry.</footer>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="page" id="page-experience">
+  <div class="section">
+    <div class="section-header animate">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+
+    <div class="exp-item animate">
+      <div class="exp-header">
+        <div class="exp-org">Familia ry</div>
+        <div class="exp-dates">Oct 2024 – present</div>
+      </div>
+      <div class="exp-role">Järjestö- ja viestintäsuunnittelija</div>
+      <ul class="exp-bullets">
+        <li>Organisational development and member affairs</li>
+        <li>Communications development</li>
+        <li>Event coordination</li>
+        <li>Stakeholder and network work</li>
+        <li>Support in advocacy work</li>
+        <li>Support to funding applications (where applicable)</li>
+      </ul>
+    </div>
+
+    <div class="exp-item animate">
+      <div class="exp-header">
+        <div class="exp-org"><span class="placeholder">[Organisation]</span></div>
+        <div class="exp-dates"><span class="placeholder">[Dates]</span></div>
+      </div>
+      <div class="exp-role"><span class="placeholder">[Role]</span></div>
+      <ul class="exp-bullets">
+        <li><span class="placeholder">[Bullet]</span></li>
+        <li><span class="placeholder">[Bullet]</span></li>
+      </ul>
+    </div>
+
+  </div>
+  <footer>This website is a professional portfolio. It does not offer consulting services and does not represent Familia ry.</footer>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="page-projects">
+  <div class="section">
+    <div class="section-header animate">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+
+    <!-- Template project card -->
+    <div class="project-card animate">
+      <div class="project-card-header">
+        <div class="project-card-title"><span class="placeholder">[Project / Event Name]</span></div>
+        <div class="project-meta">
+          <div class="project-meta-item">
+            <span class="project-meta-label">Context</span>
+            Coordinated as part of my work at Familia ry
+          </div>
+          <div class="project-meta-item">
+            <span class="project-meta-label">Timeframe</span>
+            <span class="placeholder">[Month Year]</span>
+          </div>
+          <div class="project-meta-item">
+            <span class="project-meta-label">Role</span>
+            <span class="placeholder">[Coordinator / Communications lead / etc.]</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card-body">
+        <div class="sub-label">What I did</div>
+        <ul class="exp-bullets">
+          <li><span class="placeholder">[Programme / speakers / logistics]</span></li>
+          <li><span class="placeholder">[Communications / invitations / materials]</span></li>
+          <li><span class="placeholder">[Stakeholder coordination]</span></li>
+          <li><span class="placeholder">[Documentation / follow-up summary]</span></li>
+        </ul>
+        <div class="sub-label">Outcome</div>
+        <p style="font-size:0.93rem"><span class="placeholder">[1–2 factual lines: attendance, partners, outputs, etc.]</span></p>
+        <div class="sub-label">Photo credits</div>
+        <p style="font-size:0.85rem;color:var(--muted)"><span class="placeholder">[Photos: Your name / Photo by [Name] — used with permission]</span></p>
+      </div>
+    </div>
+
+    <p class="animate" style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem">
+      <em>Add a new card above for each project or event, following the same format.</em>
+    </p>
+  </div>
+  <footer>This website is a professional portfolio. It does not offer consulting services and does not represent Familia ry.</footer>
+</div>
+
+<!-- WRITING -->
+<div class="page" id="page-writing">
+  <div class="section">
+    <div class="section-header animate">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Writing &amp; Media</h2>
+    </div>
+
+    <div class="writing-item animate">
+      <div>
+        <div class="writing-title"><span class="placeholder">[Title of article / op-ed]</span></div>
+        <div class="writing-meta"><span class="placeholder">[Outlet]</span></div>
+      </div>
+      <div class="writing-date"><span class="placeholder">[Date]</span></div>
+    </div>
+
+    <div class="writing-item animate">
+      <div>
+        <div class="writing-title"><span class="placeholder">[Policy brief / blog post]</span></div>
+        <div class="writing-meta"><span class="placeholder">[Organisation]</span></div>
+      </div>
+      <div class="writing-date"><span class="placeholder">[Date]</span></div>
+    </div>
+
+    <div class="writing-item animate">
+      <div>
+        <div class="writing-title"><span class="placeholder">[Panel / talk]</span></div>
+        <div class="writing-meta"><span class="placeholder">[Event]</span></div>
+      </div>
+      <div class="writing-date"><span class="placeholder">[Date]</span></div>
+    </div>
+
+  </div>
+  <footer>This website is a professional portfolio. It does not offer consulting services and does not represent Familia ry.</footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="section-header animate">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <p class="animate">For recruitment or professional opportunities, you can reach me at:</p>
+
+    <div class="contact-grid animate">
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:"><span class="placeholder">[your email]</span></a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value"><a href="#"><span class="placeholder">[your link]</span></a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Helsinki Capital Region</div>
+      </div>
+    </div>
+  </div>
+  <footer>This website is a professional portfolio. It does not offer consulting services and does not represent Familia ry.</footer>
+</div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
